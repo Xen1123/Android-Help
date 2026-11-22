@@ -591,7 +591,7 @@ def main():
         if os.path.isdir(folder):
             shutil.rmtree("./APK-Holding")
         else:
-            passpackage
+            pass
         dir = os.getcwd()
         print(f"\nYou Are In {dir}, Making An APK Folder And Moving Into It.")
         os.mkdir("APK-Holding")
@@ -627,7 +627,7 @@ def main():
             installed_apps_str = result.stdout
             for package, display_name in app_mapping.items():
                 if package in installed_apps_str:
-                    print(f"{display_name} -- {package}")
+                    print(f"{display_name} -- \033[33m{package}")
 
         applist()
         confirm = input(
