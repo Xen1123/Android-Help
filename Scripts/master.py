@@ -1094,7 +1094,7 @@ def main():
                         pass
                 else:
                     if filePath.is_file():
-                        print(f"\nFlashing {part}.img")
+                        print("\n\033[92mFlashing" f"\033[97m {part}.img")
                         subprocess.run(["fastboot", "-s", devChoice, "flash", part, filePath], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     else:
                         pass
@@ -1129,7 +1129,7 @@ def main():
                         pass
                 else:
                     if filePath.is_file():
-                        print(f"\nFlashing {log}.img")
+                        print("\n\033[92mFlashing" f"\033[97m {log}.img")
                         subprocess.run(["fastboot", "-s", devChoice, "flash", log, filePath], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     else:
                         pass
@@ -1175,7 +1175,7 @@ def main():
                         pass
                 else:
                     if filePath.is_file():
-                        print(f"\nFlashing {part}.img")
+                        print("\n\033[92mFlashing" f"\033[97m {part}.img")
                         subprocess.run(["fastboot", "-s", devChoice, "flash", part, filePath], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     else:
                         pass
