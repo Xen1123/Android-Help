@@ -3,7 +3,7 @@ from pathlib import Path
 
 adbPath1 = shutil.which("adb")
 if not adbPath1:
-    input("ADB NOT AVAILABLE ")
+    input("\033[31mADB NOT AVAILABLE ")
     sys.exit(1)
 
 apps = [
@@ -196,7 +196,7 @@ def main():
 
     if not args.debloat and not args.flash:
         parser.print_help()
-        input("\nClick Any Key To Exit")
+        input("\n\033[31mClick Any Key To Exit")
         sys.exit(1)
 
     def verboseClear():
@@ -257,7 +257,7 @@ def main():
     def confirm_choice():
         for package, display_name in confirm_mapping.items():
             if package in installed_apps:
-                confirm = input(f"Remove {display_name}? (y/N)\n")
+                confirm = input(f"Remove\033[33m {display_name}? \033[97m(y/N)\n")
                 if confirm.lower() != "y":
                     verboseClear()
                 else:
@@ -275,7 +275,7 @@ def main():
                                 ]
                             )
                         else:
-                            print(f"Removing: {package}")
+                            print("\n\033[96mRemoving:" f"\033[97m {package}")
                             subprocess.run(
                                 [
                                     "adb",
@@ -306,7 +306,7 @@ def main():
                                 ]
                             )
                         else:
-                            print(f"Removing: {package}")
+                            print("\n\033[96mRemoving:" f"\033[97m {package}")
                             subprocess.run(
                                 [
                                     "adb",
@@ -329,7 +329,7 @@ def main():
         if adbPath:
             print(f"\nADB Found At: {adbPath}")
         else:
-            input("\nADB Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
+            input("\n\033[31mADB Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
             sys.exit(1)
         result = subprocess.run(
             [
@@ -344,13 +344,13 @@ def main():
             if "Webcam" in result.stdout:
                 pass
             else:
-                input("\nNo Device! Click to continue!\n")
+                input("\n\033[31mNo Device! Click to continue!\n")
                 sys.exit(1)
         if "unauthorized" in result.stdout:
-            input("\nDevice Not Authorized! Click to continue!\n")
+            input("\n\033[31mDevice Not Authorized! Click to continue!\n")
             sys.exit(1)
         if not "device" in result.stdout:
-            input("\nADB Unable To Run! Click to continue!\n")
+            input("\n\033[31mADB Unable To Run! Click to continue!\n")
             sys.exit(1)
         if "device" in result.stdout.split():
             pass
@@ -397,7 +397,7 @@ def main():
                                 ]
                             )
                         else:
-                            print(f"\nUninstalling: {app}")
+                            print("\n\033[96mUninstalling:" f"\033[97m {app}")
                             subprocess.run(
                                 [
                                     "adb",
@@ -448,7 +448,7 @@ def main():
                                     ]
                                 )
                             else:
-                                print(f"\nUninstalling: {app}")
+                                print("\n\033[96mUninstalling:" f"\033[97m {app}")
                                 subprocess.run(
                                     [
                                         "adb",
@@ -468,7 +468,7 @@ def main():
                                 )
                 verboseClear()
             elif not "root" in rootResult.stdout:
-                input("\n❌ Root not detected! Please click to continue! ❌  ")
+                input("\n\033[31m❌ Root not detected! Please click to continue! ❌  ")
                 sys.exit(1)
 
         if args.noroot:
@@ -490,7 +490,7 @@ def main():
                             ],
                         )
                     else:
-                        print(f"\nDisabling: {app}")
+                        print("\n\033[96mDisabling:" f"\033[97m {app}")
                         subprocess.run(
                             [
                                 "adb",
@@ -537,7 +537,7 @@ def main():
                                 ]
                             )
                         else:
-                            print(f"\nDisabling: {app}")
+                            print("\n\033[96mDisabling:" f"\033[97m {app}")
                             subprocess.run(
                                 [
                                     "adb",
@@ -565,7 +565,7 @@ def main():
                         text=True,
                 )
                 if pingCheck.returncode != 0:
-                    input("You have no internet, click to exit!\n")
+                    input("\033[31mYou have no internet, click to exit!\n")
                     sys.exit(1)
                 else:
                     pass
@@ -581,7 +581,7 @@ def main():
                         text=True,
                 )
                 if pingCheck.returncode != 0:
-                    input("You have no internet, click to exit!\n")
+                    input("\033[31mYou have no internet, click to exit!\n")
                     sys.exit(1)
                 else:
                     pass
@@ -591,7 +591,7 @@ def main():
         if os.path.isdir(folder):
             shutil.rmtree("./APK-Holding")
         else:
-            pass
+            passpackage
         dir = os.getcwd()
         print(f"\nYou Are In {dir}, Making An APK Folder And Moving Into It.")
         os.mkdir("APK-Holding")
@@ -637,7 +637,7 @@ def main():
             verboseClear()
         elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
             verboseClear()
-            print("\nGrabbing Droidify APK From Web!")
+            print("\n\033[36mGrabbing Droidify APK From Web!")
             api_url = "https://api.github.com/repos/Droid-ify/client/releases/latest"
             with urllib.request.urlopen(api_url) as response:
                 release = json.load(response)
@@ -650,7 +650,7 @@ def main():
             file = "Droidify.apk"
             urllib.request.urlretrieve(apk_url, file)
 
-            print("\nInstalling Droidify!")
+            print("\n\033[93mInstalling" "\033[97m Droidify!")
             if args.verbose:
                 subprocess.run(
                     [
@@ -685,7 +685,7 @@ def main():
             verboseClear()
         elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
             verboseClear()
-            print("\nGrabbing Haven APK From Web!")
+            print("\n\033[36mGrabbing Haven APK From Web!")
             api_url = "https://api.github.com/repos/GlassHaven/Haven/releases/latest"
             with urllib.request.urlopen(api_url) as response:
                 release = json.load(response)
@@ -698,7 +698,7 @@ def main():
             file = "Haven.apk"
             urllib.request.urlretrieve(apk_url, file)
 
-            print("\nInstalling Haven!")
+            print("\n\033[93mInstalling" "\033[97m Haven SSH!")
             if args.verbose:
                 subprocess.run(
                     [
@@ -731,7 +731,7 @@ def main():
             verboseClear()
         elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
             verboseClear()
-            print("\nGrabbing ArchiveTune APK From Web!")
+            print("\n\033[36mGrabbing ArchiveTune APK From Web!")
             api_url = "https://api.github.com/repos/rukamori/ArchiveTune/releases/latest"
             with urllib.request.urlopen(api_url) as response:
                 release = json.load(response)
@@ -744,7 +744,7 @@ def main():
             file_name = "ArchiveTune.apk"
             urllib.request.urlretrieve(apk_url, file_name)
 
-            print("\nInstalling ArchiveTune!")
+            print("\n\033[93mInstalling" "\033[97m ArchiveTune!")
             if args.verbose:
                 subprocess.run(
                     [
@@ -779,7 +779,7 @@ def main():
             verboseClear()
         elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
             verboseClear()
-            print("\nGrabbing Localsend APK From Web!")
+            print("\n\033[36mGrabbing Localsend APK From Web!")
             api_url = "https://api.github.com/repos/localsend/localsend/releases/latest"
             with urllib.request.urlopen(api_url) as response:
                 release = json.load(response)
@@ -791,7 +791,7 @@ def main():
             file = "Localsend.apk"
             urllib.request.urlretrieve(apk_url, file)
 
-            print("\nInstalling Localsend!")
+            print("\n\033[93mInstalling" "\033[97m Localsend!")
             if args.verbose:
                 subprocess.run(
                     [
@@ -827,7 +827,7 @@ def main():
                 verboseClear()
             elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
                 verboseClear()
-                print("\nGrabbing Magisk APK From Web!")
+                print("\n\033[36mGrabbing Magisk APK From Web!")
                 api_url = "https://api.github.com/repos/topjohnwu/Magisk/releases/latest"
                 with urllib.request.urlopen(api_url) as response:
                     release = json.load(response)
@@ -839,7 +839,7 @@ def main():
                 file = "Magisk.apk"
                 urllib.request.urlretrieve(apk_url, file)
 
-                print("\nInstalling Magisk!")
+                print("\n\033[93mInstalling" "\033[97m Magisk!")
             if args.verbose:
                 subprocess.run(
                     [
@@ -874,7 +874,7 @@ def main():
                 verboseClear()
             elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
                 verboseClear()
-                print("\nGrabbing Bind Hosts Zip From Web!")
+                print("\n\033[36mGrabbing Bind Hosts Zip From Web!")
                 api_url = "https://api.github.com/repos/bindhosts/bindhosts/releases/latest"
                 with urllib.request.urlopen(api_url) as response:
                     release = json.load(response)
