@@ -627,11 +627,11 @@ def main():
             installed_apps_str = result.stdout
             for package, display_name in app_mapping.items():
                 if package in installed_apps_str:
-                    print(f"{display_name} -- \033[33m{package}")
+                    print(f"{display_name} -- \033[33m{package}\033[97m")
 
         applist()
         confirm = input(
-            "\nInstall Droidify? It Is An Open Source App That Is Basically Just A Pretty F-Droid With More Sources. (Y/n)\n"
+            "\n\nInstall Droidify? It Is An Open Source App That Is Basically Just A Pretty F-Droid With More Sources. (Y/n)\n"
         )
         if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
             verboseClear()
@@ -679,7 +679,7 @@ def main():
 
         applist()
         confirm = input(
-            "\nInstall Haven SSH Client? It's a beautiful SSHH client for Android, great for when you just want to quickly log in to your server! (Y/n)\n"
+            "\n\nInstall Haven SSH Client? It's a beautiful SSHH client for Android, great for when you just want to quickly log in to your server! (Y/n)\n"
         )
         if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
             verboseClear()
@@ -726,7 +726,7 @@ def main():
             verboseClear()
 
         applist()
-        confirm = input("\nInstall ArchiveTune? [Youtube Music Client] (Y/n)\n")
+        confirm = input("\n\nInstall ArchiveTune? [Youtube Music Client] (Y/n)\n")
         if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
             verboseClear()
         elif confirm.lower() in ("y", "yes", "ye", "yeah", "", "yess", "yy", "ys"):
@@ -773,7 +773,7 @@ def main():
 
         applist()
         confirm = input(
-            "\nInstall Localsend? [Basically Open Source Android AirDrop] (Y/n)\n"
+            "\n\nInstall Localsend? [Basically Open Source Android AirDrop] (Y/n)\n"
         )
         if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
             verboseClear()
@@ -821,7 +821,7 @@ def main():
         if rootResult.stdout.strip() != "root":
             applist()
             confirm = input(
-                "\nInstall Magisk? (For Rooting, If You Don't Have OEM Unlocking, Don't Even Bother. (Y/n)\n"
+                "\n\nInstall Magisk? (For Rooting, If You Don't Have OEM Unlocking, Don't Even Bother. (Y/n)\n"
             )
             if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
                 verboseClear()
@@ -868,7 +868,7 @@ def main():
         elif "root" in rootResult.stdout:
             applist()
             confirm = input(
-                "\nInstall Bind Hosts? (An app you can use with root to disable ads at the system level while freeing up your private DNS settings. (Y/n)\n"
+                "\n\nInstall Bind Hosts? (An app you can use with root to disable ads at the system level while freeing up your private DNS settings. (Y/n)\n"
             )
             if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
                 verboseClear()
