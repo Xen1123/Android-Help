@@ -73,6 +73,7 @@ apps = [
     "com.nt.diagswitch",
     "com.google.android.odad",
     "com.microsoft.appmanager",
+    "com.samsung.android.mdx",
     "com.microsoft.skydrive",
     "com.samsung.android.app.sketchbook",
     "com.samsung.android.beaconmanager",
@@ -252,15 +253,27 @@ def main():
         "com.samsung.android.bixby.agent": "Samsung Bixby",
         "com.linkedin.android": "LinkedIn",
         "com.microsoft.office.outlook": "Microsoft Outlook",
+        "com.sec.android.app.samsungapps": "the Galaxy Store (required for Samsung Pay to work)",
+        "com.samsung.android.scloud": "Samsung Cloud",
+        ("com.sec.android.app.kidshome", "com.samsung.android.kidsinstaller"): "The Samsung Kid's app (child lockdown mode)",
+        ("com.samsung.android.samsungpass", "com.samsung.android.samsungpassautofill"): "Samsung's Password Manager (remove if you use something else)",
+
     }
 
     def confirm_choice():
-        for package, display_name in confirm_mapping.items():
-            if package in installed_apps:
-                confirm = input(f"Remove\033[33m {display_name}? \033[97m(y/N)\n")
-                if confirm.lower() != "y":
-                    verboseClear()
-                else:
+        for package_group, display_name in confirm_mapping.items():
+            packages = (package_group,) if isinstance(package_group, str) else package_group
+            matching_packages = [
+                package for package in packages
+                if package in installed_apps
+            ]
+            if not matching_packages:
+                continue
+            confirm = input(f"Remove\033[33m {display_name}? \033[97m(y/N)\n")
+            if confirm.lower() != "y":
+                verboseClear()
+            else:
+                for package in matching_packages:
                     if args.noroot:
                         if args.verbose:
                             subprocess.run(
@@ -679,7 +692,7 @@ def main():
 
         applist()
         confirm = input(
-            "\n\nInstall Haven SSH Client? It's a beautiful SSHH client for Android, great for when you just want to quickly log in to your server! (Y/n)\n"
+            "\n\nInstall Haven SSH Client? It's a beautiful SSH client for Android, great for when you just want to quickly log in to your server! (Y/n)\n"
         )
         if confirm.lower() in ("n", "no", "nah", "nope", "nn", "noo"):
             verboseClear()
