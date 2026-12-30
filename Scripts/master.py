@@ -376,7 +376,7 @@ def main():
             print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
             print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install adb")
             print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
-            print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
+            print("-" "\033[97m " "\033[93mFedora Linux:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
         deviceChoice = choose_device()
         installed_apps = get_installed_apps(deviceChoice)
@@ -956,7 +956,7 @@ def main():
             print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
             print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install adb")
             print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
-            print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
+            print("-" "\033[97m " "\033[93mFedora Linux:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
         fastbootPath = shutil.which("fastboot")
         if fastbootPath:
@@ -968,7 +968,7 @@ def main():
             print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
             print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install fastboot")
             print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
-            print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
+            print("-" "\033[97m " "\033[93mFedora Linux:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
         adbd = subprocess.run(
             [
