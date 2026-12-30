@@ -131,7 +131,7 @@ def choose_device():
         parts = line.split()
         if len(parts) == 2:
             devices[parts[0]] = parts[1]
-    ready = [serial for serial, state in devices.items(), if state == "device"]
+    ready = [serial for serial, state in devices.items() if state == "device"]
 
     if not ready:
         if "unauthorized" in devices.values():
@@ -371,7 +371,7 @@ def main():
             print(f"\nADB Found At: {adbPath}")
         else:
             input("\n\033[31mADB Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
-            print("You can install ADB via the following methods:\n")
+            print("\033[97mYou can install ADB via the following methods:\n")
             print("-" "\033[97m " "\033[93mWindows:" "\033[97m winget install Google.PlatformTools")
             print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
             print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install adb")
@@ -951,7 +951,7 @@ def main():
             print(f"\nADB Found At: {adbPath}")
         else:
             input("\nADB Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
-            print("You can install ADB via the following methods:\n")
+            print("\033[97mYou can install ADB via the following methods:\n")
             print("-" "\033[97m " "\033[93mWindows:" "\033[97m winget install Google.PlatformTools")
             print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
             print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install adb")
@@ -963,7 +963,7 @@ def main():
             print(f"\nFastboot Found At: {fastbootPath}")
         else:
             input("\nFastboot Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
-            print("You can install ADB via the following methods:\n")
+            print("\033[97mYou can install ADB via the following methods:\n")
             print("-" "\033[97m " "\033[93mWindows:" "\033[97m winget install Google.PlatformTools")
             print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
             print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install fastboot")
