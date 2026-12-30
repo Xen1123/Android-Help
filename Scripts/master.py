@@ -343,6 +343,12 @@ def main():
             print(f"\nADB Found At: {adbPath}")
         else:
             input("\n\033[31mADB Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
+            print("You can install ADB via the following methods:\n")
+            print("-" "\033[97m " "\033[93mWindows:" "\033[97m winget install Google.PlatformTools")
+            print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
+            print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install adb")
+            print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
+            print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
         result = subprocess.run(
             [
@@ -436,7 +442,7 @@ def main():
 
                 verboseClear()
                 confirm = input(
-                    "\nRemove The Important Google Apps? (Play Services and Play Store + apps that depend on them) (y/N)\n"
+                    "\nRemove The Important Google Apps? (Play Services and Play Store + apps that depend on them) (THIS WILL BREAK MANY APPS) (y/N)\n"
                 )
                 if confirm.lower() != "y":
                     verboseClear()
@@ -496,49 +502,6 @@ def main():
                                 deviceChoice,
                                 "shell",
                                 "pm",
-                                "disable-user",
-                                "--user",
-                                "0",
-                                app,
-                            ],
-                        )
-                    else:
-                        print("\n\033[96mDisabling:" f"\033[97m {app}")
-                        subprocess.run(
-                            [
-                                "adb",
-                                "-s",
-                                deviceChoice,
-                                "shell",
-                                "pm",
-                                "disable-user",
-                                "--user",
-                                "0",
-                                app,
-                            ],
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL,
-                        )
-                else:
-                    pass
-            verboseClear()
-
-            confirm_choice()
-
-            verboseClear()
-            confirm = input(
-                "\nRemove The Important Google Apps? (Play Services and Play Store + apps that depend on them) (y/N)\n"
-            )
-            if confirm.lower() != "y":
-                verboseClear()
-            elif confirm.lower() == "y":
-                verboseClear()
-                for app in gFULL:
-                    if app in installed_apps:
-                        if args.verbose:
-                            subprocess.run(
-                                [
-                                    "adb",
                                     "-s",
                                     deviceChoice,
                                     "shell",
@@ -989,12 +952,24 @@ def main():
             print(f"\nADB Found At: {adbPath}")
         else:
             input("\nADB Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
+            print("You can install ADB via the following methods:\n")
+            print("-" "\033[97m " "\033[93mWindows:" "\033[97m winget install Google.PlatformTools")
+            print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
+            print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install adb")
+            print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
+            print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
         fastbootPath = shutil.which("fastboot")
         if fastbootPath:
             print(f"\nFastboot Found At: {fastbootPath}")
         else:
             input("\nFastboot Not Found, It May Not Be Installed Or In Your Path! Click to exit!\n")
+            print("You can install ADB via the following methods:\n")
+            print("-" "\033[97m " "\033[93mWindows:" "\033[97m winget install Google.PlatformTools")
+            print("- \033[97m\033[93mmacOS:\033[97m /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\" && brew install android-platform-tools")
+            print("-" "\033[97m " "\033[93mDebian:" "\033[97m sudo apt install fastboot")
+            print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
+            print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
         adbd = subprocess.run(
             [
@@ -1021,8 +996,6 @@ def main():
             input("Your device is unathorized, authorize it first!!\n")
             sys.exit(1)
         else:
-            print("ADB device not found, so I'll look at fastboot devices!")
-            time.sleep(2)
             fastbootd = subprocess.run(
                 [
                     "fastboot",
