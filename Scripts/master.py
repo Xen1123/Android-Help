@@ -1,11 +1,6 @@
 import argparse, os, shutil, subprocess, sys, time, urllib.request
 from pathlib import Path
 
-adbPath1 = shutil.which("adb")
-if not adbPath1:
-    input("\033[31mADB NOT AVAILABLE ")
-    sys.exit(1)
-
 apps = [
     "com.miui.analytics",
     "com.miui.msa.global",
@@ -127,12 +122,37 @@ gFULL = [
     "com.google.android.youtube",
 ]
 
-result = subprocess.run(
-    ["adb", "shell", "pm", "list", "packages", "-e"], capture_output=True, text=True
-)
-installed_apps = [
-    line.replace("package:", "").strip() for line in result.stdout.splitlines()
-]
+def choose_device():
+    output = subprocess.run(
+        ["adb", "devices"], capture_output=True, text=True, check=True,
+    )
+    devices = {}
+    for line in output.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            devices[parts[0]] = parts[1]
+    ready = [serial for serial, state in devices.items(), if state == "device"]
+
+    if not ready:
+        if "unauthorized" in devices.values():
+            sys.exit("Device not authorized. Accept the prompt on your phone and rerun this script!\n")
+        sys.exit("No device found.")
+
+    if len(ready) == 1:
+        return ready[0]
+    print("Connected Devices:", ", ".join(ready))
+    while True:
+        choice = input("Type your serial number to use: ").strip()
+        if choice in ready:
+            return choice
+        print("That serial is invalid, please type it exactly as shown before the space.")
+
+def get_installed_apps(serial):
+    output = subprocess.run(
+        ["adb", "-s", serial, "shell", "pm", "list", "packages", "-e"],
+        capture_output=True, text=True, check=True
+    )
+    return [line.replace("package:", "").strip() for line in output.stdout.splitlines()]
 
 
 def clear():
@@ -279,6 +299,8 @@ def main():
                             subprocess.run(
                                 [
                                     "adb",
+                                    "-s",
+                                    deviceChoice,
                                     "shell",
                                     "pm",
                                     "disable-user",
@@ -292,6 +314,8 @@ def main():
                             subprocess.run(
                                 [
                                     "adb",
+                                    "-s",
+                                    deviceChoice,
                                     "shell",
                                     "pm",
                                     "disable-user",
@@ -308,6 +332,8 @@ def main():
                             subprocess.run(
                                 [
                                     "adb",
+                                    "-s",
+                                    deviceChoice,
                                     "shell",
                                     "su",
                                     "-c",
@@ -323,6 +349,8 @@ def main():
                             subprocess.run(
                                 [
                                     "adb",
+                                    "-s",
+                                    devChoice,
                                     "shell",
                                     "su",
                                     "-c",
@@ -350,37 +378,8 @@ def main():
             print("-" "\033[97m " "\033[93mArch Linux:" "\033[97m sudo pacman -S android-tools")
             print("-" "\033[97m " "\033[93mFedora:" "\033[97m sudo dnf install android-tools")
             sys.exit(1)
-        result = subprocess.run(
-            [
-                "adb",
-                "devices",
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        if "device" not in result.stdout.split():
-            if "Webcam" in result.stdout:
-                pass
-            else:
-                input("\n\033[31mNo Device! Click to continue!\n")
-                sys.exit(1)
-        if "unauthorized" in result.stdout:
-            input("\n\033[31mDevice Not Authorized! Click to continue!\n")
-            sys.exit(1)
-        if not "device" in result.stdout:
-            input("\n\033[31mADB Unable To Run! Click to continue!\n")
-            sys.exit(1)
-        if "device" in result.stdout.split():
-            pass
-
-            subprocess.run(
-                [
-                    "adb",
-                    "devices",
-                ],
-            )
-            deviceChoice = input("Choose your device by typing out the serial number, then pressing enter. (like XYZ789)\n")
+        deviceChoice = choose_device()
+        installed_apps = get_installed_apps(deviceChoice)
         rootResult = subprocess.run(
             [
                 "adb",
@@ -502,33 +501,32 @@ def main():
                                 deviceChoice,
                                 "shell",
                                 "pm",
-                                    "-s",
-                                    deviceChoice,
-                                    "shell",
-                                    "pm",
-                                    "disable-user",
-                                    "--user",
-                                    "0",
-                                    app,
-                                ]
-                            )
-                        else:
-                            print("\n\033[96mDisabling:" f"\033[97m {app}")
-                            subprocess.run(
-                                [
-                                    "adb",
-                                    "-s",
-                                    deviceChoice,
-                                    "shell",
-                                    "pm",
-                                    "disable-user",
-                                    "--user",
-                                    "0",
-                                    app,
-                                ],
-                                stdout=subprocess.DEVNULL,
-                                stderr=subprocess.DEVNULL,
-                            )
+                                "disable-user",
+                                "--user",
+                                "0",
+                                app,
+                            ],
+                        )
+                    else:
+                        print("\n\033[96mDisabling:" f"\033[97m {app}")
+                        subprocess.run(
+                            [
+                                "adb",
+                                "-s",
+                                deviceChoice,
+                                "shell",
+                                "pm",
+                                "disable-user",
+                                "--user",
+                                "0",
+                                app,
+                            ],
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL,
+                        )
+
+            confirm_choice()
+
         keepGoing = input("Would you like to choose some apps to grab from the web and install, or just stop here? (Y/n)\n")
         if keepGoing.lower() in ("y", "", "yes", "ye", "yy", "yeah"):
             if os.name == "nt":
@@ -816,31 +814,32 @@ def main():
                 urllib.request.urlretrieve(apk_url, file)
 
                 print("\n\033[93mInstalling" "\033[97m Magisk!")
-            if args.verbose:
-                subprocess.run(
-                    [
-                        "adb",
-                        "-s",
-                        deviceChoice,
-                        "install",
-                        "-r",
-                        "Magisk.apk"
-                    ],
-                )
-            else:
-                subprocess.run(
-                    [
-                        "adb",
-                        "-s",
-                        deviceChoice,
-                        "install",
-                        "-r",
-                        "Magisk.apk"
-                    ],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-                verboseClear()
+                if args.verbose:
+                    subprocess.run(
+                        [
+                            "adb",
+                            "-s",
+                            deviceChoice,
+                            "install",
+                            "-r",
+                            "Magisk.apk"
+                        ],
+                    )
+                else:
+                    print()
+                    subprocess.run(
+                        [
+                            "adb",
+                            "-s",
+                            deviceChoice,
+                            "install",
+                            "-r",
+                            "Magisk.apk"
+                        ],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    verboseClear()
         elif "root" in rootResult.stdout:
             applist()
             confirm = input(
@@ -875,7 +874,7 @@ def main():
                         text=True,
                     )
                 if "bindHosts.zip" in bindCheck.stdout:
-                    subprocess.run(["adb", "-s", deviceChoice, "shell", "rm", "bindHosts.zip"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    subprocess.run(["adb", "-s", deviceChoice, "shell", "rm", "/sdcard/bindHosts.zip"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 else:
                     pass
                 if args.verbose:
