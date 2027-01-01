@@ -1022,9 +1022,13 @@ def main():
                 capture_output=True,
                 text=True,
             )
-            if "fastboot" in fastbootd.stdout:
+            if "fastboot" in fastbootd.stdout.split():
                 subprocess.run(["fastboot", "devices"])
                 devChoice = input("Please type in your serial number to continue! Press enter when ready! (example: YXEK89HD)\n")
+                subprocess.run(["fastboot", "-s", devChoice, "reboot", "bootloader"])
+            elif "fastbootd" in fastboot.stdout:
+                input("Reboot your device to regular bootloader fastboot!\n")
+                sys.exit(1)
             else:
                 input("Device not found!\n")
                 sys.exit(1)
