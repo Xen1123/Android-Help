@@ -122,39 +122,6 @@ gFULL = [
     "com.google.android.youtube",
 ]
 
-def choose_device():
-    output = subprocess.run(
-        ["adb", "devices"], capture_output=True, text=True, check=True,
-    )
-    devices = {}
-    for line in output.stdout.splitlines():
-        parts = line.split()
-        if len(parts) == 2:
-            devices[parts[0]] = parts[1]
-    ready = [serial for serial, state in devices.items() if state == "device"]
-
-    if not ready:
-        if "unauthorized" in devices.values():
-            sys.exit("Device not authorized. Accept the prompt on your phone and rerun this script!\n")
-        sys.exit("No device found.")
-
-    if len(ready) == 1:
-        return ready[0]
-    print("Connected Devices:", ", ".join(ready))
-    while True:
-        choice = input("Type your serial number to use: ").strip()
-        if choice in ready:
-            return choice
-        print("That serial is invalid, please type it exactly as shown before the space.")
-
-def get_installed_apps(serial):
-    output = subprocess.run(
-        ["adb", "-s", serial, "shell", "pm", "list", "packages", "-e"],
-        capture_output=True, text=True, check=True
-    )
-    return [line.replace("package:", "").strip() for line in output.stdout.splitlines()]
-
-
 def clear():
     print("\033[2J\033[3J\033[1;1H")
 
@@ -178,6 +145,15 @@ def main():
     )
 
     main_group = parser.add_mutually_exclusive_group(required=True)
+    
+    debloat_group = parser.add_mutually_exclusive_group()
+    debloat_group.add_argument("--root", action="store_true")
+    debloat_group.add_argument("--noroot", action="store_true")
+
+    flash_group = parser.add_mutually_exclusive_group()
+    flash_group.add_argument("--full", action="store_true")
+    flash_group.add_argument("--logical", action="store_true")
+
     parser.add_argument(
         "--verbose",
         action="store_true",
@@ -350,7 +326,7 @@ def main():
                                 [
                                     "adb",
                                     "-s",
-                                    devChoice,
+                                    deviceChoice,
                                     "shell",
                                     "su",
                                     "-c",
@@ -379,8 +355,42 @@ def main():
             print("-" "\033[97m " "\033[93mFedora Linux:" "\033[97m sudo dnf install android-tools")
             input("Continue to exit!\n")
             sys.exit(1)
-        deviceChoice = choose_device()
-        installed_apps = get_installed_apps(deviceChoice)
+        result = subprocess.run(
+            [
+                "adb",
+                "devices",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        if "device" not in result.stdout.split():
+            if "Webcam" in result.stdout:
+                pass
+            else:
+                input("\n\033[31mNo Device! Click to continue!\n")
+                sys.exit(1)
+        if "unauthorized" in result.stdout:
+            input("\n\033[31mDevice Not Authorized! Click to continue!\n")
+            sys.exit(1)
+        if not "device" in result.stdout:
+            input("\n\033[31mADB Unable To Run! Click to continue!\n")
+            sys.exit(1)
+        if "device" in result.stdout.split():
+            subprocess.run(
+                [
+                    "adb",
+                    "devices",
+                ],
+            )
+            deviceChoice = input("Enter your device serial: ").strip()
+            result = subprocess.run(
+                ["adb", "-s", deviceChoice, "shell", "pm", "list", "packages", "-e"],
+                capture_output=True, text=True
+            )
+            installed_apps = [
+                line.replace("package:", "").strip() for line in result.stdout.splitlines()
+            ]
         rootResult = subprocess.run(
             [
                 "adb",
@@ -902,8 +912,20 @@ def main():
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                     )
-                if "bindHosts.zip" in bindCheck.stdout:
-                    applist()
+                newBindCheck = subprocess.run(
+                    [
+                        "adb",
+                        "-s",
+                        deviceChoice,
+                        "shell",
+                        "ls",
+                        "/sdcard",
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                applist()
+                if "bindHosts.zip" in newBindCheck.stdout:
                     print("Bind Hosts -- /sdcard/bindHosts.zip\n")
                 input(
                     "You'll have to flash this as a zip through Magisk (or your preferred root manager), it isn't a standalone APK. Click to continue!\n"
@@ -1009,6 +1031,9 @@ def main():
             if "fastboot" in fastbootd.stdout:
                 subprocess.run(["fastboot", "devices"])
                 devChoice = input("Please type in your serial number to continue! Press enter when ready! (example: YXEK89HD)\n")
+            else:
+                input("Device not found!\n")
+                sys.exit(1)
         blUnlock = subprocess.run(
             [
                 "fastboot",
