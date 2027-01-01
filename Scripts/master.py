@@ -144,15 +144,9 @@ def main():
         epilog="Example: python master.py --debloat --noroot --verbose",
     )
 
-    main_group = parser.add_mutually_exclusive_group(required=True)
-    
+    main_group = parser.add_mutually_exclusive_group(required=True) 
     debloat_group = parser.add_mutually_exclusive_group()
-    debloat_group.add_argument("--root", action="store_true")
-    debloat_group.add_argument("--noroot", action="store_true")
-
     flash_group = parser.add_mutually_exclusive_group()
-    flash_group.add_argument("--full", action="store_true")
-    flash_group.add_argument("--logical", action="store_true")
 
     parser.add_argument(
         "--verbose",
@@ -167,23 +161,23 @@ def main():
         action="store_true",
         help="Flash Firmware (or ROMs) To An Android Device With Fastboot",
     )
-    parser.add_argument(
+    debloat_group.add_argument(
         "--root",
         action="store_true",
         help="Debloat An Android Device With Root Permissions, Deleting The App",
     )
-    parser.add_argument(
+    debloat_group.add_argument(
         "--noroot",
         action="store_true",
         help="Debloat An Android Device Without Root Access, Disables Apps",
     )
 
-    parser.add_argument(
+    flash_group.add_argument(
         "--full",
         action="store_true",
         help="Flashes ALL Firmware To An Android Device, Includes Bootloader Images",
     )
-    parser.add_argument(
+    flash_group.add_argument(
         "--logical",
         action="store_true",
         help="Flashes JUST Android Partitions To A Phone, Skipping Risky Bootloader Images",
